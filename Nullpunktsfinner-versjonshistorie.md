@@ -224,3 +224,9 @@ Fikset bezier_curve.
 **Nytt**
 
 - Fikset absolute_value, sign, arctan2, dirac og heaviside
+
+# 1.2.5
+
+**Nytt**
+
+- Flyttet all dokumentasjon til https://github.com/PyAS-dev/PyAS/wiki
