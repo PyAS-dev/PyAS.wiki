@@ -206,7 +206,7 @@ right_side.
 
 Fikset bezier_curve.
 
-# – Release
+# 1.0.0 – Release
 
 **Nytt**
 
