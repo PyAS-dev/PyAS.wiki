@@ -230,3 +230,5 @@ Fikset bezier_curve.
 **Nytt**
 
 - Flyttet all dokumentasjon til https://github.com/PyAS-dev/PyAS/wiki
+
+# 1.2.7
