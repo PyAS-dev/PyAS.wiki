@@ -232,3 +232,11 @@ Fikset bezier_curve.
 - Flyttet all dokumentasjon til https://github.com/PyAS-dev/PyAS/wiki
 
 # 1.2.7
+
+**Nytt**
+
+- Nye kommandoer
+
+- Endret mange kommandoer til å måtte referere eksplisitt hvilke variabler den skal ta hensyn til
+
+- Støtter nå løsning av likningssystem av både algebraiske og ordinære differentiallikninger sammen med de numeriske ekvivalentene.
