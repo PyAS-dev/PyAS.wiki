@@ -17,7 +17,7 @@ found on the official repo in the installation link.
 Since sympy is not a part of Python’s built-in libraries, you must
 install it via the terminal. To install type
 
-pip install sympy
+`pip install sympy`
 
 into the terminal.
 
@@ -49,23 +49,23 @@ list. For example the vector $`\left\lbrack \begin{array}{r}
 1 \\
 2 \\
 3
-\end{array} \right\rbrack`$ is written as \[1, 2, 3\]. In most commands
+\end{array} \right\rbrack`$ is written as `[1, 2, 3]`. In most commands
 in the linear algebra module you need to pass matrices which is
-represented as Matrix() where the entries are a list of lists. So the
+represented as `Matrix()` where the entries are a list of lists. So the
 matrix $`\begin{bmatrix}
 1 & 2 \\
 3 & 4
-\end{bmatrix}`$ is written as Matrix(\[\[1, 2\], \[3, 4\]\]). To call a
-function you write your function’s name and then the function’s
-arguments inside the parenthesis. So it’s f(argument1, argument2,…).
-Where f is the function name and each of the arguments could be numbers,
-functions, vectors, lists, matrices and other functions.
+\end{bmatrix}`$ is written as `Matrix([[1, 2\], [3, 4]])`. To call a
+command you write your command’s name and then the command’s
+arguments inside the parenthesis. So it’s `f(argument1, argument2,…)`.
+Where `f` is the command name and each of the arguments could be numbers,
+functions, vectors, lists, matrices and other commands.
 
 # Section 3
 
 **Notes**
 
-**Metrics**
+**Metrics as of PyAS 1.2.7**
 | Module | Commands |
 |----|----|
 | functions | 54 |
@@ -78,17 +78,17 @@ All trigonometric functions will assume the argument is in radians
 
 For complex inputs it will return the principal branch
 
-Note that absolute_value, sign, dirac and heaviside assume inputs are
+Note that `absolute_value`, `sign`, `arctan2`, `dirac` and `heaviside` assume inputs are
 real numbers
 
-For bezier_curve, turn the points into vectors like this: vector(x, y)
+For `bezier_curve`, turn the points into vectors like this: `vector(x, y)`
 | Command | Description |
 |----|----|
 | random(x) | Generates a random float in the interval $`\lbrack 0,\ 1)`$ |
 | sqrt(x) | $`\sqrt{x}`$. Returns the principal square root |
 | cbrt(x) | $`\sqrt[3]{x}`$. Returns the principal cube root |
 | nroot(x, n) | $`\sqrt[n]{x}`$. Returns the principal $`n`$-th root |
-| absolute_value(x) | $`\left|x\right|`$. Returns absolute values of a number |
+| absolute_value(x) | $`\left|x\right|`$. Returns the absolute value of a number |
 | sign(x) | Returns the sign of a number, 1 for positive, 0 for 0 and -1 for negative numbers |
 | arg(z) | Returns the argument or angle $`\theta`$ of a complex number in radians |
 | conjugate(z) | Returns the complex conjugate for a complex number |
@@ -99,7 +99,7 @@ For bezier_curve, turn the points into vectors like this: vector(x, y)
 | nearest_integer(x) | Returns the closest integer to $`x`$ |
 | fractional_part(x) | Returns the decimal part of a float |
 | log(x, b) | $`\log_{b}(x)`$. Returns the logarithm with base $`b`$ |
-| exp(x) | $`\exp(x)`$. The exponential function. |
+| exp(x) | $`\exp(x)`$. The exponential function $`e^x`$. |
 | ln(x) | $`\ln(x)`$. Here $`\ln(x)`$ denotes the natural logarithm. Note that it has a branch cut along the negative real axis. |
 | log10(x) | $`\log(x)`$. Here $`\log(x)`$ denotes the logarithm with base 10. |
 | log2(x) | $`\log_{2}(x)`$. Returns the logarithm with base 2 |
@@ -112,21 +112,21 @@ For bezier_curve, turn the points into vectors like this: vector(x, y)
 | arcsin(x) | $`\arcsin(x)`$. Returns the inverse sine |
 | arccos(x) | $`\arccos(x)`$. Returns the inverse cosine |
 | arctan(x) | $`\arctan(x)`$. Returns the inverse tangent |
-| arctan2(y, x) | Returns the quadrant-aware arctangent for a point $`(x,\ y)`$. Note that arctan2(0, 0) will return undefined. If either $`x`$ or $`y`$ is complex it will return $`- i\ln\left( \frac{x + iy}{\sqrt{x^{2} + y^{2}}} \right)`$ |
+| arctan2(y, x) | Returns the quadrant-aware arctangent for a point $`(x,\ y)`$. Note that arctan2(0, 0) will return undefined. |
 | sinh(x) | Returns the hyperbolic sine which has the formula $`\frac{e^{x} - e^{- x}}{2}`$ |
 | cosh(x) | Returns the hyperbolic cosine which has the formula $`\frac{e^{x} + e^{- x}}{2}`$ |
 | tanh(x) | Returns the hyperbolic tangent which as the formula $`\frac{\sinh(x)}{\cosh(x)}`$ |
 | sech(x) | Returns the hyperbolic secant which has the formula $`\frac{2}{e^{x} + e^{- x}}`$ |
 | csch(x) | Returns the hyperbolic cosecant which has the formula $`\frac{2}{e^{x} - e^{- x}}`$ |
 | coth(x) | Returns the hyperbolic cotangent which has the formula $`\frac{\cosh(x)}{\sinh(x)}`$ |
-| arcsinh(x) | Returns the inverse hyperbolic sine |
-| arccosh(x) | Returns the inverse hyperbolic cosine |
-| arctanh(x) | Returns the inverse hyperbolic tangent |
+| arcsinh(x) | Returns the inverse hyperbolic sine which has the formula $`\ln \left(x + \sqrt{x^2 + 1}\right)`$ |
+| arccosh(x) | Returns the inverse hyperbolic cosine which has the formula $`\ln \left(x + \sqrt{x^2 - 1}\right)`$ |
+| arctanh(x) | Returns the inverse hyperbolic tangent which has the formula $`\frac{\ln \left(\frac{1 + x}{1 - x}\right)}{2}`$ |
 | gamma(x) | Returns the gamma function which analytically continues the factorial to complex numbers. This has poles at all negative integers. |
 | lower_incomplete_gamma(a, x) | Returns the lower incomplete gamma function which can be defined as the meromorphic continuation of $`\gamma(s,\ x) = \int_{0}^{x}{t^{s - 1}e^{- t}dt}`$ |
 | gamma_regularized(a, x) | Returns the regularized gamma function which is the cumulative distribution function for gamma variables with shape parameter $`s`$ and scale parameter 1 |
-| psi(x) | Computes the digamma function which is the first logarithmic derivative ($`(\ln(\Gamma(z)))'`$)of the gamma function |
-| beta(a, b) | Computes the beta function also known as the Euler integral of the 1<sup>st</sup> kind. In terms of the gamma function it is $`\frac{\Gamma(a)\Gamma(b)}{\Gamma(a + b)}`$, often used in probability and statistics. |
+| psi(x) | Computes the digamma function which is the 1st logarithmic derivative $`(\ln(\Gamma(z)))'`$ of the gamma function |
+| beta(a, b) | Computes the beta function also known as the Euler integral of the 1st kind. In terms of the gamma function it is $`\frac{\Gamma(a)\Gamma(b)}{\Gamma(a + b)}`$, often used in probability and statistics. |
 | incomplete_beta(a, b, x) | Computes the incomplete beta function which is defined as $`I_x\left(a,b\right) = \int_0^xt^{a - 1}\left(1 - t\right)^{b - 1}dt`$. For $`x = 1`$ it coincides with the beta function |
 | beta_regularized(a, b, x) | Computes the regularized beta function which is the cumulative distribution function of the beta distribution |
 | erf(x) | Computes the Gauss error function which has the formula $`\frac{2}{\sqrt{\pi}}\int_{0}^{x}{e^{{- t}^{2}}dt}`$ |
