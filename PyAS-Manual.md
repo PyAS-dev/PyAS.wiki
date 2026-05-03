@@ -138,7 +138,7 @@ For bezier_curve, turn the points into vectors like this: vector(x, y)
 | zeta(s) | Computes the Riemann Zeta function. Note that it does not implement the analytical continuation to $`\mathfrak{R}(s) < 1`$ |
 | dirac(x) | Return the Dirac-delta function which is 0 everywhere except for $`x = 0`$ where it is $`\infty`$. |
 | heaviside(x) | Returns the Heaviside step function where the convention is 1 for $`x = 0`$ |
-| common_denominator(P1, Q1, P2, Q2) | Computes the common denominator for 2 rational functions |
+| common_denominator(f, g) | Computes the common denominator for 2 rational functions |
 | complete_square(P) | Completes the square for $`ax^{2} + bx + c`$ |
 | vector_cross_product(u, v) | Returns the cross product for 2 vectors $`\overrightarrow{u}`$ and $`\overrightarrow{v}`$ in 3D space |
 | complex_solutions(left, right) | Solves an equation over the complex numbers |
