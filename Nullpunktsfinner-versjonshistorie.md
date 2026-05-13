@@ -134,13 +134,13 @@ avanserte spesialfunksjoner:
 
 **Notater**
 
-- left_side og right_side er foreløpig merket som under utvikling.
+- `left_side` og `right_side` er foreløpig merket som under utvikling.
 
 - Algebra-modulen kan brukes direkte fra terminalen via menyvalg.
 
 **Bugs**
 
-- B3 – irrational_factor fungerer foreløpig ikke
+- B3 – `irrational_factor` fungerer foreløpig ikke
 
 # 0.9.3 – Kalkulus-modulen
 
@@ -155,15 +155,15 @@ avanserte spesialfunksjoner:
 
 **Bugs**
 
-- B4 – bezier_curve fungerer ikke
+- B4 – `bezier_curve` fungerer ikke
 
-- B5 – solve_ode fungerer ikke
+- B5 – `solve_ode` fungerer ikke
 
 # 0.9.21
 
 **Nytt**
 
-- Fikset solve_ode
+- Fikset `solve_ode`
 
 # 0.9.23 – Betaprogrammet
 
@@ -197,14 +197,12 @@ avanserte spesialfunksjoner:
 **Nytt**
 
 - Alle moduler er nå forent og kommandoer kan kalles direkte fra en
-  kjernemodul pyas_core
+  kjernemodul `pyas_core`
 
+Har nå tatt bort menyer i alle moduler sammen med `left_side` og
+`right_side`.
 
-
-Har nå tatt bort menyer i alle moduler sammen med left_side og
-right_side.
-
-Fikset bezier_curve.
+Fikset `bezier_curve`.
 
 # 1.0.0 – Release
 
@@ -212,7 +210,7 @@ Fikset bezier_curve.
 
 - Gjorde variabelnavn mer beskrivende
 
-- Fikset irrational_factor
+- Fikset `irrational_factor`
 
 **Notater**
 
@@ -223,7 +221,7 @@ Fikset bezier_curve.
 
 **Nytt**
 
-- Fikset absolute_value, sign, arctan2, dirac og heaviside
+- Fikset `absolute_value`, `sign`, `arctan2`, `dirac` og `heaviside`
 
 # 1.2.5
 
@@ -240,3 +238,9 @@ Fikset bezier_curve.
 - Endret mange kommandoer til å måtte referere eksplisitt hvilke variabler den skal ta hensyn til
 
 - Støtter nå løsning av likningssystem av både algebraiske og ordinære differentiallikninger sammen med de numeriske ekvivalentene.
+
+# 1.2.21
+
+**Nytt**
+
+- Tatt bort `complex_solutions_system`, `complex_solutions`, `complex_roots`
