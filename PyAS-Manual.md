@@ -65,14 +65,14 @@ functions, vectors, lists, matrices and other commands.
 
 **Notes**
 
-**Metrics as of PyAS 1.2.7**
+**Metrics as of PyAS 1.3.10**
 | Module | Commands |
 |----|----|
 | functions | 54 |
 | algebra | 33 |
-| calculus | 62 |
+| calculus | 63 |
 | linear_algebra | 13 |
-| Total | 162 |
+| Total | 163 |
 
 All trigonometric functions will assume the argument is in radians
 
@@ -82,12 +82,14 @@ Note that `absolute_value`, `sign`, `arctan2`, `dirac` and `heaviside` assume in
 real numbers
 
 For `bezier_curve`, turn the points into vectors like this: `vector(x, y)`
+
+**`functions`**
 | Command | Description |
 |----|----|
 | random(x) | Generates a random float in the interval $`\lbrack 0,\ 1)`$ |
 | sqrt(x) | $`\sqrt{x}`$. Returns the principal square root |
 | cbrt(x) | $`\sqrt[3]{x}`$. Returns the principal cube root |
-| nroot(x, n) | $`\sqrt[n]{x}`$. Returns the principal $`n`$-th root |
+| NRoot(x, n) | $`\sqrt[n]{x}`$. Returns the principal $`n`$-th root |
 | AbsoluteValue(x) | $`\left|x\right|`$. Returns the absolute value of a number |
 | sign(x) | Returns the sign of a number, 1 for positive, 0 for 0 and -1 for negative numbers |
 | arg(z) | Returns the argument or angle $`\theta`$ of a complex number in radians |
@@ -97,7 +99,7 @@ For `bezier_curve`, turn the points into vectors like this: `vector(x, y)`
 | floor(x) | Returns the largest integer smaller than $`x`$. For complex numbers it will take the floor of the real and imaginary parts separately |
 | ceil(x) | Returns the smallest integer greater than $`x`$. For complex numbers it will take the ceiling of the real and imaginary parts separately. |
 | NearestInteger(x) | Returns the closest integer to $`x`$ |
-| FractionalPart(x) | Returns the decimal part of a float |
+| frac(x) | Returns the decimal part of a float |
 | log(x, b) | $`\log_{b}(x)`$. Returns the logarithm with base $`b`$ |
 | exp(x) | $`\exp(x)`$. The exponential function $`e^x`$. |
 | ln(x) | $`\ln(x)`$. Here $`\ln(x)`$ denotes the natural logarithm. Note that it has a branch cut along the negative real axis. |
@@ -132,12 +134,16 @@ For `bezier_curve`, turn the points into vectors like this: `vector(x, y)`
 | erf(x) | Computes the Gauss error function which has the formula $`\frac{2}{\sqrt{\pi}}\int_{0}^{x}{e^{{- t}^{2}}dt}`$ |
 | nPr(n, r) | Returns the number of ways to choose $`r`$ elements from a set of $`n`$ elements without replacement and taking into account order. It has the formula $`\frac{n!}{(n - r)!}`$ |
 | nCr(n, r) | Return the binomial coefficient $`\binom{n}{r}`$ which counts the number of ways to select $`r`$ objects from a set of $`n`$ objects without replacement or order. It has the formula $`\frac{n!}{r!(n - r)!}`$ |
-| SinIntegral(x) | Computes the sine integral which is $`\int_{0}^{x}{\frac{\sin(t)}{t}dt}`$ |
-| CosIntegral(x) | Computes the cosine integral. It’s formula is $`- \int_{x}^{\infty}{\frac{\cos(t)}{t}dt}`$. Note that it is defined only for positive $`x`$. For complex inputs it’s defined for all $`\mathfrak{R}(z) > 0`$ |
-| ExpIntegral(x) | Computes the exponential integral which is defined as $`\int_{- \infty}^{x}{\frac{e^{t}}{t}dt}`$ |
-| zeta(s) | Computes the Riemann Zeta function. Note that it does not implement the analytical continuation to $`\mathfrak{R}(s) < 1`$ |
+| Si(x) | Computes the sine integral which is $`\int_{0}^{x}{\frac{\sin(t)}{t}dt}`$ |
+| Ci(x) | Computes the cosine integral. It’s formula is $`- \int_{x}^{\infty}{\frac{\cos(t)}{t}dt}`$. Note that it is defined only for positive $`x`$. For complex inputs it’s defined for all $`\mathfrak{R}(z) > 0`$ |
+| Ei(x) | Computes the exponential integral which is defined as $`\int_{- \infty}^{x}{\frac{e^{t}}{t}dt}`$ |
+| RiemannZeta(s) | Computes the Riemann Zeta function. Note that it does not implement the analytical continuation to $`\mathfrak{R}(s) < 1`$ |
 | DiracDelta(x) | Return the Dirac-delta function which is 0 everywhere except for $`x = 0`$ where it is $`\infty`$. |
 | heaviside(x) | Returns the Heaviside step function where the convention is 1 for $`x = 0`$ |
+
+**`algebra`**
+| Command | Description |
+|----|----|
 | CommonDenominator(f, g) | Computes the common denominator for 2 rational functions |
 | CompleteSquare(P) | Completes the square for $`ax^{2} + bx + c`$ |
 | CrossProduct(u, v) | Returns the cross product for 2 vectors $`\overrightarrow{u}`$ and $`\overrightarrow{v}`$ in 3D space |
@@ -171,6 +177,10 @@ For `bezier_curve`, turn the points into vectors like this: `vector(x, y)`
 | SolveEquationSystem(*equations, variables) | Solves a system of equations symbolically. Pass your equations and variables as a list. Note that the length of a list must be an even number. |
 | SolveInequality(expression) | Solves a univariate inequality |
 | ToBase(n, base) | Converts a number to a specified base |
+
+**`calculus`**
+| Description | Command |
+|----|----|
 | AsymptoteConic(a, b) | Computes the asymptotes of a conic |
 | AsymptoteFunction(P, Q) | Computes the asymptotes of a rational function |
 | ImplicitAsymptote(f) | Computes the asymptotes for an implicit curve |
@@ -233,10 +243,14 @@ For `bezier_curve`, turn the points into vectors like this: `vector(x, y)`
 | TurningPoint(f) | Computes the turning points of a function which is where the first derivative changes sign |
 | TurningPointInterval(f, a, b) | Computes the turning point of a function in the interval $`\left[a,b\right]`$ |
 | UpperSum(f, a, b, n) | Computes the upper Riemann sum |
+
+**`linear_algebra`**
+| Description | Command |
+|----|----|
 | ApplyMatrix(M, P) | Transforms a matrix using a point |
 | det(M) | Computes the determinant of a matrix. Note that for $`2 \times 2`$ and $`3 \times 3`$ matrices it uses hardcoded formulas. For larger matrices it uses the Bareiss algorithm |
 | dim(M) | Gives the size of a matrix as a tuple of the form $`(n,\ m)`$ where $`n`$ is the number of columns and $`m`$ is the number of rows |
-| IdentityMatrix(n) | Creates the $`n \times n`$ identity matrix |
+| I(n) | Creates the $`n \times n`$ identity matrix |
 | inv(M) | Computes the inverse of a matrix, denoted $`M^{- 1}`$. If the determinant is 0 (singular matrix), it will raise an error as singular matrices have no inverses |
 | InverseFunction(f) | Computes the inverse function of a given function |
 | rank(M) | Returns the rank of a matrix |
