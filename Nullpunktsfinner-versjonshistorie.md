@@ -244,3 +244,11 @@ Fikset `bezier_curve`.
 **Nytt**
 
 - Tatt bort `complex_solutions_system`, `complex_solutions`, `complex_roots`
+
+# 1.3.10
+
+**Nytt**
+
+- Endret navnet til mange kommandoer. Se PyAS Manual for mer informasjon
+
+- Vi bruker nå en ny navnemetode der vi bruker PascalCase hvis det er lengere enn 1 ord, snake_case hvis det er ett ord og ellers den aksepterte matematiske forkortningen.
