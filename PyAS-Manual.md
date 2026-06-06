@@ -130,7 +130,7 @@ For `bezier_curve`, turn the points into vectors like this: `vector(x, y)`
 | psi(x) | Computes the digamma function which is the 1st logarithmic derivative $`(\ln(\Gamma(z)))'`$ of the gamma function |
 | beta(a, b) | Computes the beta function also known as the Euler integral of the 1st kind. In terms of the gamma function it is $`\frac{\Gamma(a)\Gamma(b)}{\Gamma(a + b)}`$, often used in probability and statistics. |
 | IncompleteBeta(a, b, x) | Computes the incomplete beta function which is defined as $`I_x\left(a,b\right) = \int_0^xt^{a - 1}\left(1 - t\right)^{b - 1}dt`$. For $`x = 1`$ it coincides with the beta function |
-| BetaRegularized(a, b, x) | Computes the regularized beta function which is the cumulative distribution function of the beta distribution |
+| RegularizedBeta(a, b, x) | Computes the regularized beta function which is the cumulative distribution function of the beta distribution |
 | erf(x) | Computes the Gauss error function which has the formula $`\frac{2}{\sqrt{\pi}}\int_{0}^{x}{e^{{- t}^{2}}dt}`$ |
 | nPr(n, r) | Returns the number of ways to choose $`r`$ elements from a set of $`n`$ elements without replacement and taking into account order. It has the formula $`\frac{n!}{(n - r)!}`$ |
 | nCr(n, r) | Return the binomial coefficient $`\binom{n}{r}`$ which counts the number of ways to select $`r`$ objects from a set of $`n`$ objects without replacement or order. It has the formula $`\frac{n!}{r!(n - r)!}`$ |
