@@ -2,7 +2,7 @@
 
 This page is an index for everything in the PyAS API organized by their modules
 
-### Functions
+### [Functions](https://github.com/PyAS-dev/PyAS/wiki/Functions)
 
 [text](https://github.com/PyAS-dev/PyAS/wiki/Functions)
 
