@@ -4,16 +4,8 @@ This page is an index for everything in the PyAS API organized by their modules
 
 ### [Functions](https://github.com/PyAS-dev/PyAS/wiki/Functions)
 
-[text](https://github.com/PyAS-dev/PyAS/wiki/Functions)
+### [Algebra](https://github.com/PyAS-dev/PyAS/wiki/Algebra)
 
-### Algebra
+### [Calculus](https://github.com/PyAS-dev/PyAS/wiki/Calculus)
 
-[text](https://github.com/PyAS-dev/PyAS/wiki/Algebra)
-
-### Calculus
-
-[text](https://github.com/PyAS-dev/PyAS/wiki/Calculus)
-
-### Linear Algebra
-
-[text](https://github.com/PyAS-dev/PyAS/wiki/Linear-Algebra)
+### [Linear Algebra](https://github.com/PyAS-dev/PyAS/wiki/Linear-Algebra)
