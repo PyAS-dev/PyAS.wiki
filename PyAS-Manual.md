@@ -73,12 +73,3 @@ functions, vectors, lists, matrices and other commands.
 | calculus | 63 |
 | linear_algebra | 13 |
 | Total | 163 |
-
-All trigonometric functions will assume the argument is in radians
-
-For complex inputs it will return the principal branch
-
-Note that `absolute_value`, `sign`, `arctan2`, `dirac` and `heaviside` assume inputs are
-real numbers
-
-For `bezier_curve`, turn the points into vectors like this: `vector(x, y)`
