@@ -10,13 +10,13 @@ Note that `AbsoluteValue`, `sign`, `arctan2`, `DiracDelta` and `heaviside` assum
 
 ## `sqrt(x)`
 
-| Input Parameters | Value |
+| Input | Value |
 |---|---|
-| `x` | Real or complex number |
+| `x` | Real or complex expression |
 
-| Output Parameters | Value |
+| Output | Value |
 |---|---|
-| `sqrt(x)` | Real or complex number |
+| `sqrt(x)` | Real or complex expression |
 
 Returns the principal square root, denoted as $`\sqrt{x}`$. Note that $`\sqrt{x^2} = x`$ is not true for negative $`x`$. Consider $`x = -1`$. Then we have:
 
@@ -41,13 +41,13 @@ This is because `sqrt` computes the principal square root, so the result might e
 
 ## `cbrt(x)`
 
-| Input Parameters | Value |
+| Input | Value |
 |---|---|
-| `x` | Real or complex number |
+| `x` | Real or complex expression |
 
-| Output Parameters | Value |
+| Output | Value |
 |---|---|
-| `cbrt(x)` | Real or complex number |
+| `cbrt(x)` | Real or complex expression |
 
 Returns the principal cube root of x denoted as $`\sqrt[3]{x}`$. Note that the identity $`\sqrt[3]{x^3} = x`$ is not true for general a complex number, but is true if $`x`$ is a real number.
 
@@ -64,14 +64,14 @@ x**(1/3)
 
 ## `NRoot(x, n)`
 
-| Input Parameters | Value |
+| Input | Value |
 |---|---|
-| `x` | Real or complex number |
+| `x` | Real or complex expression |
 | `n` | Integer |
 
-| Output Parameters | Value |
+| Output | Value |
 |---|---|
-| `NRoot(x, n)` | Real or complex number |
+| `NRoot(x, n)` | Real or complex expression |
 
 | Errors | Cause |
 |---|---|
@@ -98,11 +98,11 @@ x**(-3/2)
 
 ## `AbsoluteValue(x)`
 
-| Input parameters | Value |
+| Input | Value |
 |---|---|
 | `x` | Real number |
 
-| Output parameters | Value |
+| Output | Value |
 |---|---|
 | `AbsoluteValue(x)` | Real-valued expression |
 
@@ -129,11 +129,11 @@ Error: Invalid comparison of non-real 8*I
 
 ## `sign(x)`
 
-| Input parameters | Value |
+| Input | Value |
 |---|---|
 | `x` | Real number |
 
-| Output parameters | Value |
+| Output | Value |
 |---|---|
 | `sign(x)` | -1, 0 or 1 |
 
@@ -162,4 +162,37 @@ Since the complex numbers lack an ordering, the sign of a complex number makes n
 Error: Invalid comparison of non-real -3*I
 >>> sign(1 + I)
 Error: Invalid comparison of non-real 1 + I
+```
+
+## `arg(z)`
+
+| Input | Value |
+|---|---|
+| `z` | Complex expression |
+
+| Output | Value |
+|---|---|
+| `arg(z)` | Real number in the interval $`\left( - \pi ,\pi \right]`$ |
+
+Computes the argument or angle $`\theta `$ of a complex number $`z`$
+
+**Examples**
+
+```
+>>> arg(2.0)
+0
+>>> arg(I)
+pi/2
+>>> arg(sqrt(2) + I*sqrt(2))
+pi/4
+>>> arg(sqrt(3)/2 + I/2)
+pi/6
+>>> arg(4 + 3*I)
+atan(3/4)
+>>> arg(0.8 + 0.6*I)
+0.643501108793284
+>>> arg(arg(arg(arg(x))))
+nan
+>>> arg(arg(arg(x)))
+arg(arg(arg(x)))
 ```
