@@ -129,7 +129,7 @@ Returns a list containing the quotient and remainder after integer or polynomial
 [x - y, 2*y**2]
 ```
 
-# `divisors(n)`
+## `divisors(n)`
 
 Returns the number of all positive divisors of $`n`$. Expressed using the divisor sigma function, it can be defined as
 
