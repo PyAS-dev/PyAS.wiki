@@ -26,7 +26,7 @@ $`\text{lcm}(f(x), g(x))=\frac{|f(x)g(x)|}{\gcd(f(x),g(x)}`$
 4*x**2 + 4*x + 1
 ```
 
-# `CompleteSquare(P)`
+## `CompleteSquare(P)`
 
 | Parameters | Values               |
 | ---------- | -------------------- |
@@ -61,7 +61,7 @@ $`a\left(x+\frac{b}{2a}\right)^2+\left(c-\frac{b^2}{4a}\right)`$
 (x - 2)**2 + 3
 ```
 
-# `CrossProduct(u, v)`
+## `CrossProduct(u, v)`
 
 | Parameter | Value            |
 | --------- | ---------------- |
