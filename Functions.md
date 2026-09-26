@@ -906,7 +906,7 @@ conjugate(RegularizedBeta(a, b, x))
 
 Computes the Gauss error function which is defined as
 
-$`\text{erf}(z)=\frac{2}{\sqrt{\pi}}\int_{0}^{z}e^{-t^2}`$
+$`\text{erf}(z)=\frac{2}{\sqrt{\pi}}\int_{0}^{z}e^{-t^2}dt`$
 
 This function appears in many integrals of the form $`e^{P(z)}`$ where $`P(z)`$ is a polynomial. In statistics, it appears as the cumulative distribution function of the normal distribution.
 
