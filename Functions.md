@@ -268,7 +268,7 @@ I
 3 + 3*I
 ```
 
-## `NearestInteger(x)`
+## `Round(x)`
 
 Computes the closest integer to $`x`$, denoted $`\left\lfloor x\right\rceil`$ and implemented as $`\left\lfloor x+\frac{1}{2}\right\rfloor`$
 
@@ -277,17 +277,17 @@ Although this naive definition fails for complex numbers, we can generalize it b
 **Examples**
 
 ```
->>> NearestInteger(17)
+>>> Round(17)
 17
->>> NearestInteger(23/10)
+>>> Round(23/10)
 2
->>> NearestInteger(2*E)
+>>> Round(2*E)
 5
->>> NearestInteger(-0.567)
+>>> Round(-0.567)
 -1
->>> NearestInteger(-I/2)
+>>> Round(-I/2)
 -I
->>> NearestInteger(5/2 + 5*I/2)
+>>> Round(5/2 + 5*I/2)
 3 + 2*I
 ```
 
@@ -350,7 +350,7 @@ Computes the exponential function $`e^x`$. Note that for complex numbers, $`e^z`
 ```
 >>> exp(x)
 exp(x)
->>> DerivativeSingleVariable(exp(x), 1)
+>>> derivative(exp(x))
 exp(x)
 >>> exp(I*pi)
 -1
@@ -460,9 +460,9 @@ From Euler's formula which is $`e^{ix}=\cos(x)+i\sin(x)`$. We can derive the exp
 **Examples**
 
 ```
->>> DerivativeSingleVariable(sin(x**2), 1)
+>>> derivative(sin(x**2))
 2*x*cos(x**2)
->>> DerivativeSingleVariable(sin(1), 1)
+>>> derivative(sin(1))
 0
 >>> sin(pi)
 0
@@ -483,9 +483,9 @@ From Euler's formula which is $`e^{ix}=\cos(x)+i\sin(x)`$. We can derive the exp
 **Examples**
 
 ```
->>> DerivativeSingleVariable(cos(x**2), 1)
+>>> derivative(cos(x**2))
 -2*x*sin(x**2)
->>> DerivativeSingleVariable(cos(1), 1)
+>>> derivative(cos(1))
 0
 >>> cos(pi)
 -1
@@ -506,9 +506,9 @@ The tangent function is defined as $`\frac{\sin(x)}{\cos(x)}`$ which means that 
 **Examples**
 
 ```
->>> DerivativeSingleVariable(tan(x**2), 1)
+>>> derivative(tan(x**2))
 2*x*(tan(x**2)**2 + 1)
->>> DerivativeSingleVariable(tan(1), 1)
+>>> derivative(tan(1))
 0
 >>> expand(tan(pi/8))
 -1 + sqrt(2)
@@ -523,9 +523,9 @@ The function is defined as $`\frac{1}{\cos(x)}`$ which means it has poles at the
 **Examples**
 
 ```
->>> DerivativeSingleVariable(sec(x**2), 1)
+>>> derivative(sec(x**2))
 2*x*tan(x**2)*sec(x**2)
->>> DerivativeSingleVariable(sec(1), 1)
+>>> derivative(sec(1))
 0
 ```
 
@@ -536,9 +536,9 @@ Computes the cosecant of an angle in radians. Note that this function will autom
 **Examples**
 
 ```
->>> DerivativeSingleVariable(csc(x**2), 1)
+>>> derivative(csc(x**2))
 -2*x*cot(x**2)*csc(x**2)
->>> DerivativeSingleVariable(csc(1), 1)
+>>> derivative(csc(1))
 0
 ```
 
@@ -549,9 +549,9 @@ Computes the cosecant of an angle in radians. Note that this function will autom
 **Examples**
 
 ```
->>> DerivativeSingleVariable(cot(x**2), 1)
+>>> derivative(cot(x**2))
 2*x*(-cot(x**2)**2 - 1)
->>> DerivativeSingleVariable(cot(1), 1)
+>>> derivative(cot(1))
 0
 ```
 
@@ -788,7 +788,7 @@ The meromorphic continuation has poles for every integer $`n<1`$.
 sqrt(pi)/2
 >>> conjugate(gamma(x))
 gamma(conjugate(x))
->>> DerivativeSingleVariable(gamma(x), 1)
+>>> derivative(gamma(x))
 gamma(x)*polygamma(0, x)
 >>> TaylorPolynomial(gamma(x), 0, 3)
 x**3*(EulerGamma**4/24 + EulerGamma**2*pi**2/24 + EulerGamma*zeta(3)/3 + pi**4/160) + x**2*(-EulerGamma*pi**2/12 - zeta(3)/3 - EulerGamma**3/6) + x*(EulerGamma**2/2 + pi**2/12) - EulerGamma + 1/x
@@ -862,10 +862,10 @@ The beta function can be thought of as the complex-valued extension of the biomi
 ```
 >>> conjugate(beta(x, y))
 beta(conjugate(x), conjugate(y))
->>> DerivativeSingleVariable(beta(x, y), x)
-((polygamma(0, x) - polygamma(0, x + y))**2 + polygamma(1, x) - polygamma(1, x + y))*beta(x, y)
->>> DerivativeSingleVariable(beta(x, y), y)
-((polygamma(0, x) - polygamma(0, x + y))*(polygamma(0, y) - polygamma(0, x + y)) - polygamma(1, x + y))*beta(x, y)
+>>> derivative(beta(x, y), x)
+(polygamma(0, x) - polygamma(0, x + y))*beta(x, y)
+>>> derivative(beta(x, y), y)
+(polygamma(0, y) - polygamma(0, x + y))*beta(x, y)
 ```
 
 ## `IncompleteBeta(a, b, x)`
@@ -923,7 +923,7 @@ This function appears in many integrals of the form $`e^{P(z)}`$ where $`P(z)`$ 
 -erf(x)
 >>> conjugate(erf(z))
 erf(conjugate(z))
->>> DerivativeSingleVariable(erf(x), 1)
+>>> derivative(erf(x))
 2*exp(-x**2)/sqrt(pi)
 ```
 
@@ -968,7 +968,7 @@ which is an entire function, meaning that it is complex-differentiable on the en
 **Examples**
 
 ```
->>> DerivativeSingleVariable(Si(x), 1)
+>>> derivative(Si(x))
 sin(x)/x
 >>> Si(I*x)
 I*Shi(x)
@@ -986,7 +986,7 @@ where $`\gamma`$ is the Euler-Mascheroni constant. However, this integral only c
 
 **Examples**
 ```
->>> DerivativeSingleVariable(Ci(x), 1)
+>>> derivative(Ci(x))
 cos(x)/x
 ```
 
@@ -1003,7 +1003,7 @@ This integral converges for all complex $`z\in\mathbb{C}`$, but not at $`z=0`$ d
 ```
 >>> Ei(-1)
 -log(-exp_polar(I*pi)) - I*pi + Ei(exp_polar(I*pi))
->>> DerivativeSingleVariable(Ei(x), 1)
+>>> derivative(Ei(x))
 exp(x)/x
 ```
 
@@ -1030,7 +1030,7 @@ oo
 oo
 >>> zeta(-4)
 oo
->>> DerivativeSingleVariable(zeta(x), 1)
+>>> derivative(zeta(x))
 Derivative(zeta(x), x)
 ```
 
