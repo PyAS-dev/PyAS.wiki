@@ -6,7 +6,7 @@ All trigonometric functions will assume the argument is in radians
 
 For complex inputs it will return the principal branch
 
-Note that `AbsoluteValue`, `sign`, `arctan2`, `DiracDelta` and `heaviside` assume inputs are real numbers.
+Note that `Abs`, `sign`, `arctan2`, `DiracDelta` and `heaviside` assume inputs are real numbers.
 
 ## `random(x)`
 
@@ -69,7 +69,7 @@ x
 
 This is because `cbrt` computes the principal cube root, so the result might end up in a different branch. However the above identity holds for positive $`x`$.
 
-## `NRoot(x, n)`
+## `nroot(x, n)`
 
 | Errors       | Cause             |
 | ------------ | ----------------- |
@@ -82,19 +82,19 @@ $`\sqrt[n]{x^n}=x`$ is only true for positive $`x`$ so it will not automatically
 **Examples**
 
 ```
->>> NRoot(x, 2)
+>>> nroot(x, 2)
 sqrt(x)
->>> NRoot(x, 3)
+>>> nroot(x, 3)
 x**(1/3)
->>> NRoot(x, n)
+>>> nroot(x, n)
 Error: invalid input: n
->>> NRoot(x, -2/3)
+>>> nroot(x, -2/3)
 x**(-3/2)
->>> NRoot(-8, 3)
+>>> nroot(-8, 3)
 2*(-1)**(1/3)
 ```
 
-## `AbsoluteValue(x)`
+## `Abs(x)`
 
 | Errors      | Cause                   |
 | ----------- | ----------------------- |
@@ -105,15 +105,15 @@ Returns the absolute value of a real number. Since the complex numbers lack an o
 **Examples**
 
 ```
->>> AbsoluteValue(-1)
+>>> Abs(-1)
 1
->>> AbsoluteValue(-x)
+>>> Abs(-x)
 Piecewise((-x, x <= 0), (x, True))
->>> AbsoluteValue(x**2)
+>>> Abs(x**2)
 Piecewise((x**2, x**2 >= 0), (-x**2, True))
->>> AbsoluteValue(3*x + 2*I)
+>>> Abs(3*x + 2*I)
 Piecewise((3*x + 2*I, 3*x + 2*I >= 0), (-3*x - 2*I, True))
->>> AbsoluteValue(8*I)
+>>> Abs(8*I)
 Error: Invalid comparison of non-real 8*I
 ```
 
