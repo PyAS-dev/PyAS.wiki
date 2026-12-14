@@ -1,15 +1,211 @@
-| Description | Command |
-|----|----|
-| ApplyMatrix(M, P) | Transforms a matrix using a point |
-| det(M) | Computes the determinant of a matrix. Note that for $`2 \times 2`$ and $`3 \times 3`$ matrices it uses hardcoded formulas. For larger matrices it uses the Bareiss algorithm |
-| dim(M) | Gives the size of a matrix as a tuple of the form $`(n,\ m)`$ where $`n`$ is the number of columns and $`m`$ is the number of rows |
-| I(n) | Creates the $`n \times n`$ identity matrix |
-| inv(M) | Computes the inverse of a matrix, denoted $`M^{- 1}`$. If the determinant is 0 (singular matrix), it will raise an error as singular matrices have no inverses |
-| InverseFunction(f) | Computes the inverse function of a given function |
-| rank(M) | Returns the rank of a matrix |
-| PerpendicularVector(v) | Computes the perpendicular vector to for a known vector |
-| rref(M) | Computes the reduced row-echelon form of a matrix |
-| T(M) | Computes the transpose of a matrix, denoted $`M^{T}`$which is flipping the rows into columns and vice verse |
-| UnitPerpendicularVector(a, b) | Computes the unit vector that’s also perpendicular to a vector $`\lbrack a,\ b\rbrack`$ |
-| UnitVector(x, y) | Computes the unit vector for a vector $`\lbrack x,\ y\rbrack`$. Note that if the vector is the zero vector $`\overrightarrow{0}`$, it will indicate that the zero vector has no direction |
-| vector(x, y) | Creates a vector $`\lbrack x,\ y\rbrack`$ |
+# Linear Algebra
+
+This documents everything in the Linear Algebra module which is the newest and the smallest module as of writing
+
+## `ApplyMatrix(M, P)`
+
+| Parameter | Value                 |
+| --------- | --------------------- |
+| `M`       | Transformation matrix |
+| `P`       | point                 |
+
+Transforms $`P`$ so that point $`P`$ is mapped to:
+
+- point $`MP`$, if $`P`$ is a 2D point and $`M`$ is a $`2\times2`$ matrix
+
+- projected to $`M\cdot\left[\begin{array}{cc} x(P) \\ y(P) \\ 1 \\ \end{array}\right]`$ if $`P`$ is a 2D point and $`M`$ is a $`3\times3`$ matrix or in other words, mapping the point $`(x, y, z)`$ to $`\left(\frac{x}{z}, \frac{y}{z}\right)`$.
+
+- point $`MP`$, if $`P`$ is a 3D point and $`M`$ a $`3\times3`$ matrix
+
+- point $`NP`$, if $`P`$ is a 3D point and $`M`$ a $`2\times2`$ matrix: the matrix $`N`$ is the completion or order 3 of $`M`$: given $`M = \left[\begin{array}{cc} a & b \\ c & d \\  \end{array}\right]`$, then $`N = \left[\begin{array}{cc} a & b & 0 \\ c & d & 0 \\ 0 & 0 & 1 \\ \end{array}\right]`$
+
+**Examples**
+
+```
+>>> ApplyMatrix([[cos(pi/2), -sin(pi/2)], [sin(pi/2), cos(pi/2)]], [2, 1])
+Matrix([[-1], [2]])
+>>> ApplyMatrix([[1, 1, 0], [0, 1, 1], [1, 0, 1]], [2, 1])
+Matrix([[1], [2/3]])
+```
+
+## `det(M)`
+
+| Parameter | Value  |
+| --------- | ------ |
+| `M`       | matrix |
+
+| Errors                 | Cause                        |
+| ---------------------- | ---------------------------- |
+| `NonSquareMatrixError` | $`M`$ is not a square matrix |
+
+Computes the determinant of $`M`$, denoted as $`\det(M)`$ or $`|M|`$ depending on literature.
+
+Let $`M`$ be an $`n\times n`$ square matrix. There are numerous definitions to define the determinant which we will not discuss here, but broadly speaking it is a unique scalar associated with $`M`$. Some important properties of the determinant are essential in solving systems of equations and inverting matrices. If $`\det(M)=0`$, then $`M`$ is not invertible and the if $`M`$ is the coefficient matrix of a linear system, it has no unique solution and there are multiple linearly dependent variables. For $`n\leq3`$, we use hardcoded formulas for the determinant as for larger matrices, the formula becomes highly convoluted. Otherwise, we use the Bareiss-Montante algorithm for the determinant which is $`O(n^3)`$. However we will note that the explicit Leibniz formula for the determinant is
+
+$`\det(M)=\sum_{\sigma}\text{sign}(\sigma)\prod_{i=1}^{n}a_{i, \sigma(i)}`$
+
+where $`\sigma`$ runs over all permutations in the symmetric group $`S_n`$ and 
+
+$`\text{sign}(\sigma)=\begin{cases} 1 & \sigma\text{ is an even permutation} \\ -1 & \sigma\text{ is an odd permutation} \end{cases}`$
+
+**Examples**
+
+```
+>>> det([[1, 2], [3, 4]])
+-2
+>>> det([[1, a], [b, 4]])
+-a*b + 4
+```
+
+## `dimension(M)`
+
+Returns the shape of the matrix as the tuple `(rows, columns)`.
+
+**Examples**
+
+```
+>>> dimension([1, 2, 0, -4, 3])
+(5, 1)
+>>> dimension([[1, 2], [3, 4], [5, 6]])
+(3, 2)
+>>> dimension([[a, b], [c, d], [e, f]])
+(3, 2)
+```
+
+## `identity(n)`
+
+Returns an $`n\times n`$ identity matrix.
+
+The $`n\times n`$ identity matrix is defined as an $`n\times n`$ diagonal matrix with all entries on the diagonal set to 1. It is the unique matrix $`I`$ such that $`MI = M`$ for all $`M`$ such that the product is defined.
+
+**Examples**
+
+```
+>>> identity(3)
+Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
+```
+
+## `invert(M)`
+
+| Parameter | Value              |
+| --------- | ------------------ |
+| `M`       | function or matrix |
+
+Computes the inverse of a matrix or function.
+
+If $`M`$ is a matrix, then the inverse is a matrix $`M^{-1}`$ such that $`MM^{-1} = I`$ where $`I`$ is the identity matrix and it is defined. If $`\det(M) = 0`$, then $`M`$ is not invertible and the inverse does not exist. If it is a coefficient matrix, then the corresponding linear system has no unique solution.
+
+Let $`f(x)`$ be a function. Then the inverse is a function $`f^{-1}(x)`$ such that $`f(f^{-1}(x)) = x`$ and $`f^{-1}(f(x)) = x`$. For such a function to exist, $`f(x)`$ must be injective on some interval $`[a, b]`$. To find it, solve the equation $`y = f(x)`$ for $`x`$ and swap out the $`y`$-s for $`x`$.
+
+Note that we do not check whether the inverse function is unique.
+
+**Examples**
+
+```
+>>> invert([[1, 2], [3, 4]])
+Matrix([[-2, 1], [3/2, -1/2]])
+>>> invert([[a, b], [c, d]])
+Matrix([[d/(a*d - b*c), -b/(a*d - b*c)], [-c/(a*d - b*c), a/(a*d - b*c)]])
+>>> invert(sin(x))
+[pi - asin(y), asin(y)]
+```
+
+## `rank(M)`
+
+Computes the rank of a matrix which is the dimension of the vector space generated by it's columns.
+
+**Examples**
+```
+>>> rank([[2, 2], [1, 1]])
+1
+>>> rank([[1, 2], [3, 4]])
+2
+>>> rank([[1, 2, 3], [1, 1, 1], [2, 2, 2]])
+2
+>>> rank([[1, 2], [k*1, k*2]])
+1
+```
+
+## `PerpendicularVector(v)`
+
+Returns the vector perpendicular to the given vector.
+
+**Examples**
+```
+>>> PerpendicularVector([-12, 8])
+Matrix([[-8], [-12]])
+>>> PerpendicularVector([a, b])
+Matrix([[-b], [a]])
+```
+
+## `rref(M)`
+
+Computes the reduced row echelon form of a matrix.
+
+We say that a matrix is in row echelon form if all rows having only zero entries are at the bottom and leading entry (that is, the leftmost non-zero entry) of every non-zero row, called the pivot, is to the right of the leading entry of every row above.
+
+A matrix is in reduced row echelon form if already is in row echelon form, the leading entry in each nonzero row is 1 and every column with a leading 1 has 0 in all other entries in the column.
+
+To transform a matrix into the reduced row echelon form, we use the Gauss-Jordan elimination method.
+
+Note that this returns a tuple containing the matrix after transforming to reduced row echelon form and another tuple which is the index of the pivot variables
+
+**Examples**
+```
+>>> rref([[1, 6, 4], [2, 8, 9], [4, 5, 6]])
+(Matrix([
+[1, 0, 0],
+[0, 1, 0],
+[0, 0, 1]]), (0, 1, 2))
+>>> rref([[2, 10, 11, 4], [2, -5, -6, 12], [2, 5, 3, 2]])
+(Matrix([
+[1, 0, 0,     5],
+[0, 1, 0, -14/5],
+[0, 0, 1,     2]]), (0, 1, 2))
+```
+
+## `transpose(M)`
+
+Computes the transpose of the matrix which is a matrix with the columns being the rows and rows being the columns of the original matrix.
+
+**Examples**
+```
+>>> transpose([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+Matrix([[1, 4, 7], [2, 5, 8], [3, 6, 9]])
+>>> transpose([[a, b], [c, d]])
+Matrix([[a, c], [b, d]])
+```
+
+## `UnitPerpendicularVector(v)`
+
+Returns the unit vector of the perpendicular vector of $`\overrightarrow{v}`$.
+
+**Examples**
+```
+>>> UnitPerpendicularVector([3, 4])
+Matrix([[-4/5], [3/5]])
+>>> UnitPerpendicularVector([a, b])
+Matrix([[-b/sqrt(a**2 + b**2)], [a/sqrt(a**2 + b**2)]])
+```
+
+## `UnitVector(v)`
+
+Returns the vector with the same direction as $`\overrightarrow{v}`$ that has a length of 1.
+
+**Examples**
+```
+>>> UnitVector([3, 4])
+Matrix([[3/5], [4/5]])
+>>> UnitVector([a, b])
+Matrix([[a/sqrt(a**2 + b**2)], [b/sqrt(a**2 + b**2)]])
+```
+
+## `vector(P)`
+
+Returns the position vector of a point $`P`$ which is the vector that starts in the origin and ends at $`P`$.
+
+**Examples**
+```
+>>> vector([3, 2])
+Matrix([[3], [2]])
+```
