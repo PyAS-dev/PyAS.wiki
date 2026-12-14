@@ -50,12 +50,12 @@ list. For example the vector $`\left\lbrack \begin{array}{r}
 2 \\
 3
 \end{array} \right\rbrack`$ is written as `[1, 2, 3]`. In most commands
-in the linear algebra module you need to pass matrices which is
-represented as `Matrix()` where the entries are a list of lists. So the
+in the linear algebra module you need to pass matrices which are
+represented as nested lists where the entries are a list of lists. So the
 matrix $`\begin{bmatrix}
 1 & 2 \\
 3 & 4
-\end{bmatrix}`$ is written as `Matrix([[1, 2\], [3, 4]])`. To call a
+\end{bmatrix}`$ is written as `[[1, 2], [3, 4]]`. To call a
 command you write your command’s name and then the command’s
 arguments inside the parenthesis. So it’s `f(argument1, argument2,…)`.
 Where `f` is the command name and each of the arguments could be numbers,
