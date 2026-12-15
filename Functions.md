@@ -195,16 +195,8 @@ Computes the real part of an expression and denoted as $`{\mathrm{Re}}\left(z\ri
 **Examples**
 
 ```
->>> Re(2*E)
-2*E
->>> Re(2*I + 17)
+>>> Re(17 + 3*I)
 17
->>> Re(x*I)
-0
->>> Re(Im(x) + y)
-re(y) + re(Im(x))
->>> Re(2 + 3*I)
-2
 ```
 
 ## `Im(z)`
@@ -214,15 +206,7 @@ Computes the imaginary part of an expression and denoted as $`{\mathrm{Im}}\left
 **Examples**
 
 ```
->>> Im(2*E)
-0
->>> Im(2*I + 17)
-2
->>> Im(x*I)
-re(x)
->>> Im(Re(x) + y)
-im(y) + im(Re(x))
->>> Im(2 + 3*I)
+>>> Im(17 + 3*I)
 3
 ```
 
