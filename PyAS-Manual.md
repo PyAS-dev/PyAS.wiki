@@ -68,8 +68,8 @@ functions, vectors, lists, matrices and other commands.
 **Metrics as of PyAS 1.3.10**
 | Module | Commands |
 |----|----|
-| functions | 54 |
-| algebra | 33 |
-| calculus | 63 |
-| linear_algebra | 13 |
-| Total | 163 |
+| functions | 58 |
+| algebra | 29 |
+| calculus | 47 |
+| linear_algebra | 12 |
+| Total | 146 |
