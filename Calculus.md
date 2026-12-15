@@ -390,9 +390,13 @@ Returns the value of $`f`$ after iterating $`n`$ times with the initial value $`
 **Examples**
 
 ```
->>> iteration(x**2, 3, 2)
+>>> def f(x):
+...     return x**2
+>>> iteration(f(x), 3, 2)
 81
->>> iteration(x + 7, 3, 4)
+>>> def g(x):
+...     return x + 7
+>>> iteration(g(x), 3, 4)
 31
 >>> iteration(a**2 + 1, (1 + I)/sqrt(2), 5, a)
 1 + (1 + (1 + (1 + (1 + (1 + I)**2/2)**2)**2)**2)**2
@@ -412,7 +416,9 @@ Returns the list of values of $`f`$ after iterating $`n`$ times with the initial
 **Examples**
 
 ```
->>> IterationList(x**2, 3, 2)
+>>> def f(x):
+...     return x**2
+>>> IterationList(f(x), 3, 2)
 [3, 9, 81]
 ```
 
@@ -756,7 +762,10 @@ Checks whether a point is on a parametric curve $`[x(t), y(t)]`$ and how far it 
 **Examples**
 
 ```
->>> PathParameter(t, t**2 + t - 1, (1, 1), t, 0, 3)
+>>> def f(x):
+...     return x**2 + x - 1
+>>> A = (1, 1)
+>>> PathParameter(t, f(t), A, t, 0, 3)
 0.3333333333333333
 ```
 
